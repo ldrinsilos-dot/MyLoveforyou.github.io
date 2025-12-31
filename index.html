@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️ 021923</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+}
+.card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    padding: 30px;
+    border-radius: 22px;
+    max-width: 450px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    animation: fadeIn 1.2s ease;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+h1 { margin-bottom: 10px; }
+.hidden { display: none; }
+input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    width: 80%;
+    text-align: center;
+    font-size: 1em;
+    margin-top: 15px;
+}
+button {
+    margin-top: 15px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff5f8a;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+button:hover { transform: scale(1.05); }
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+    70% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+.shake {
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+/* Ensure sections only take space when visible */
+.section.hidden { display: none; }
+.section.visible { display: block; }
+
+/* Reduce gaps and spacing inside card */
+.section p, .section .gallery, .section .letter, .section button {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Optional: tighter gallery for photos and flowers */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+}
+.photo {
+    height: 120px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.photo:hover { transform: scale(1.05); }
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.letter {
+    background: rgba(255,255,255,0.25);
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.95em;
+}
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatUp { to { transform: translateY(-120vh); } }
+.flower {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatFlower linear infinite;
+    opacity: 0.8;
+}
+@keyframes floatFlower { to { transform: translateY(-120vh) rotate(360deg); } }
+html { scroll-behavior: smooth; }
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.music-grid button {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 15px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.music-grid button:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* Highlight currently playing song */
+.music-grid button.playing {
+    box-shadow: 0 0 15px 4px #ff5f8a, 0 0 25px 8px rgba(255,95,138,0.5);
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.08);
+}
+
+/* VIDEO WITH PLAY BUTTON OVERLAY */
+.video-wrapper {
+    position: relative;
+    margin-top: 15px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.video-wrapper video {
+    width: 100%;
+    display: block;
+    background: black;
+    border-radius: 18px;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.85);
+    color: #ff5f8a;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(255,95,138,0.6);
+    animation: pulsePlay 2s infinite;
+}
+
+@keyframes pulsePlay {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.video-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+ footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div class="center" id="introScreen">
+    <div class="card" id="introCard">
+        <h1>💖 Hello, Sweetheart! 💖</h1>
+        <p id="introMessage">I made something very special for you…<br>Do you want to open it?</p>
+        <img id="introGif" src="Melody1.gif" alt="Melody" style="width:150px; margin:15px auto; display:block;">
+        <button onclick="acceptIntro()">Yes 💕</button>
+        <button onclick="declineIntro()">No 😢</button>
+    </div>
+</div>
+
+<!-- PASSWORD SCREEN -->
+<div class="center hidden" id="passwordScreen">
+    <div class="card" id="passwordCard">
+        <h1 id="typeText"></h1>
+        <p>This little place is only for you 💜💕<br>Unlock it with our special Day 💌</p>
+        <input type="password" id="passwordInput" placeholder="💖 Our Day"><br>
+        <button onclick="checkPassword()">Open My Heart ❤️</button>
+        <p style="font-size:0.85em; opacity:0.9;"><b>Hint :</b> The day our hearts became one✨<br><br>
+        <b>Reminder :</b>(type the password like this (123456),<br>
+        no symbols ( -, / ) or spaces)</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="center hidden" id="mainContent">
+    <div id="flowerContainer"></div>
+    <div class="card">
+        <h1>Welcome to the Website, BabyGirl ❤️</h1>
+<p>I made this a simple website for you I hope you like it<br>
+    What would you like to see first? 💜💕</p>
+<div class="nav">
+    <button onclick="showSection('music')">🎵 Music</button>
+    <button onclick="showSection('photos')">📸 Photos</button>
+    <button onclick="showSection('letters')">💌 Letter</button>
+    <button onclick="showSection('flowers')">🌷 Flowers</button>
+</div>
+
+<!-- MUSIC -->
+<div id="music" class="section hidden music-grid">
+    <p>(<b>Reminder :</b> Some of the songs may take a while to play)<br><br>
+        These songs always remind me of you<br>
+        and I dedicate them to you 💜💕</p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+        <button onclick="playMusic(1)">🎶 About You – By 1975</button>
+        <button onclick="playMusic(2)">🎵 Iris – By Goo goo dolls</button>
+        <button onclick="playMusic(3)">💖 A Piece Of You – By Nathaniel Constantin</button>
+        <button onclick="playMusic(4)">💞 Balisong – By Rico Blanco</button>
+        <button onclick="playMusic(5)">🎶 Hindi Ako Mawawala – By El Manu</button>
+    </div>
+
+    <p style="margin-top:15px;">Your favorite songs 💖</p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+        <button onclick="playMusic(6)">🎧💜 Transform – By Daniel Caesar</button>
+        <button onclick="playMusic(7)">🎶 Heaven Knows – By The Skate Avenue PH</button>
+        <button onclick="playMusic(8)">💞 Happy W U – By Arthur Nery</button>
+        <button onclick="playMusic(9)">💖 Perfect – By Ed Sheeran</button>
+        <button onclick="playMusic(10)">🎵 Thinking Out Loud – By Ed Sheeran</button>
+    </div>
+</div>
+
+<!-- PHOTOS -->
+<div id="photos" class="section hidden">
+    <p>My Favorite Baby Girl ❤️</p>
+    <div class="gallery">
+        <div class="photo" onclick="openModal('Baby_1.jpg')"><img src="Baby_1.jpg" alt="Photo 1"></div>
+        <div class="photo" onclick="openModal('Baby_2.jpg')"><img src="Baby_2.jpg" alt="Photo 2"></div>
+        <div class="photo" onclick="openModal('Baby_3.jpg')"><img src="Baby_3.jpg" alt="Photo 3"></div>
+        <div class="photo" onclick="openModal('Baby_4.jpg')"><img src="Baby_4.jpg" alt="Photo 4"></div>
+        <div class="photo" onclick="openModal('Baby_5.jpg')"><img src="Baby_5.jpg" alt="Photo 5"></div>
+        <div class="photo" onclick="openModal('Baby_6.jpg')"><img src="Baby_6.jpg" alt="Photo 6"></div>
+        <div class="photo" onclick="openModal('Baby_7.jpg')"><img src="Baby_7.jpg" alt="Photo 7"></div>
+        <div class="photo" onclick="openModal('Baby_8.jpg')"><img src="Baby_8.jpg" alt="Photo 8"></div>
+        <div class="photo" onclick="openModal('Baby_9.jpg')"><img src="Baby_9.jpg" alt="Photo 9"></div>
+        <div class="photo" onclick="openModal('Baby_10.jpg')"><img src="Baby_10.jpg" alt="Photo 10"></div>
+        <div class="photo" onclick="openModal('Baby_11.jpg')"><img src="Baby_11.jpg" alt="Photo 11"></div>
+        <div class="photo" onclick="openModal('Baby_12.jpg')"><img src="Baby_12.jpg" alt="Photo 12"></div>
+        <div class="photo" onclick="openModal('Baby_13.jpg')"><img src="Baby_13.jpg" alt="Photo 13"></div>
+        <div class="photo" onclick="openModal('Baby_14.jpg')"><img src="Baby_14.jpg" alt="Photo 14"></div>
+        <div class="photo" onclick="openModal('Baby_15.jpg')"><img src="Baby_15.jpg" alt="Photo 15"></div>
+        <div class="photo" onclick="openModal('Baby_16.jpg')"><img src="Baby_16.jpg" alt="Photo 16"></div>
+        <div class="photo" onclick="openModal('Baby_17.jpg')"><img src="Baby_17.jpg" alt="Photo 17"></div>
+        <div class="photo" onclick="openModal('Baby_18.jpg')"><img src="Baby_18.jpg" alt="Photo 18"></div>
+    </div>
+</div>
+
+<!-- LETTERS -->
+<div id="letters" class="section hidden">
+    <div class="letter">
+    <h2>My Dearest Beautiful<br>
+        Girlfriend Kate Ashley❤️,</h2>
+
+    <p>
+      Words seem to fail me every time I try to truly capture the depth of my feelings for you.
+      So, instead of relying on just words, I created this little space, a digital testament to the
+      love that overflows in my heart for you. Consider this website a tiny reflection of the vast
+      and beautiful landscape of my love for you.
+    </p>
+
+    <p>
+      As you explore this space, I hope you feel the warmth, joy, and pure adoration that I feel for
+      you every single day. You are more than just my girlfriend you are my muse, my inspiration,
+      the anchor that keeps me grounded, and the wind that lifts me to new heights.
+    </p>
+
+    <p>
+      Remember when we play together 24/7, bonding our laughter, tears and the time you said to me
+      <em>"I believe in you, you can do it, you're the strongest man I know"</em>? That moment,
+      like so many others with you, is etched in my heart forever.
+    </p>
+
+    <p>
+      You possess a rare kind of magic, my love. You have a way of seeing the best in everyone,
+      even when they can’t see it in themselves. You radiate kindness and compassion, and your
+      strength, intelligence, and creativity inspire me to be a better person every single day.
+    </p>
+
+    <p>
+      Thank you for being you, authentically and unapologetically. Thank you for sharing your
+      dreams, fears, and vulnerabilities with me. Thank you for trusting me with your heart.
+    </p>
+
+    <p>
+      I promise to always be your constant, your safe harbor, the one you can always count on,
+      no matter what. I will celebrate your triumphs, hold your hand through difficult times,
+      and always remind you of your incredible worth.
+    </p>
+
+    <p>
+      Always remember that I’m right here with you, even if we’re miles apart. If anything’s ever
+      weighing on you, don’t hesitate to reach out I’ll always be here to wrap you in support.
+      I’m your biggest cheerleader, now and always. And please, please don’t neglect yourself.
+    </p>
+
+    <p>
+      It’s okay to slow down. Grab your favorite drink, put on that song you love, and just unwind.
+      Know that I’m sitting here thinking of you the whole time. You don’t have to be strong all
+      the time that’s what I’m here for.
+    </p>
+
+    <p>
+      My love for you isn’t limited by distance. It’s for every single day, to remind you that
+      you’re so cherished, so cared for, and never, ever alone.
+    </p>
+
+    <p>
+      I love you more than words can express, more than stars in the sky, more than anything in
+      this world. You are my everything, my universe.
+    </p>
+
+    <p><strong>Forever and always yours,</strong></p><br>
+    <p><strong>Aldrin-</strong></p>
+    <p><em>I Love You More Ash</em></p>
+    <p><em>(Merry Christmas and Happy New Year My Love💜)</em></p>
+    <p><strong>I Miss You 😔🥀</strong></p>
+
+    <hr style="margin:20px 0; border:none; height:1px; background:rgba(255,255,255,0.3);">
+
+<p style="text-align:center; font-weight:bold;">
+    A little video, just for you 💖
+</p>
+
+<div class="video-wrapper">
+    <div class="video-overlay" id="videoOverlay" onclick="playLoveVideo()">
+        ▶
+    </div>
+
+    <video id="loveVideo" preload="metadata">
+        <source src="my_love_video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<p style="text-align:center; font-size:0.85em; opacity:0.9;">
+    Press play when you’re ready 💕
+</p>
+    </div>
+</div>
+<!-- FLOWERS -->
+<div id="flowers" class="section hidden">
+    <p>Some flowers I picked just for you 🌸💖💜</p>
+    <div class="gallery">
+        <div class="photo" onclick="openModal('flower1.jpg')"><img src="flower1.jpg" alt="Lotus 1"></div>
+        <div class="photo" onclick="openModal('flower2.jpg')"><img src="flower2.jpg" alt="Lotus 2"></div>
+        <div class="photo" onclick="openModal('flower3.JPG')"><img src="flower3.JPG" alt="Lotus 3"></div>
+        <div class="photo" onclick="openModal('flower4.jpeg')"><img src="flower4.jpeg" alt="Lotus 4"></div>
+        <div class="photo" onclick="openModal('flower5.jpg')"><img src="flower5.jpg" alt="Lotus 5"></div>
+        <div class="photo" onclick="openModal('flower6.jpg')"><img src="flower6.jpg" alt="Pink Lily 1"></div>
+        <div class="photo" onclick="openModal('flower7.jpg')"><img src="flower7.jpg" alt="Pink Lily 2"></div>
+        <div class="photo" onclick="openModal('flower8.jpg')"><img src="flower8.jpg" alt="Pink Lily 3"></div>
+        <div class="photo" onclick="openModal('flower9.png')"><img src="flower9.png" alt="Pink Lily 4"></div>
+        <div class="photo" onclick="openModal('flower10.jpg')"><img src="flower10.jpg" alt="Pink Lily 5"></div>
+        <div class="photo" onclick="openModal('flower11.jpg')"><img src="flower11.jpg" alt="lavender 1"></div>
+        <div class="photo" onclick="openModal('flower12.jpg')"><img src="flower12.jpg" alt="lavender 2"></div>
+        <div class="photo" onclick="openModal('flower13.jpg')"><img src="flower13.jpg" alt="lavender 3"></div>
+        <div class="photo" onclick="openModal('flower14.jpeg')"><img src="flower14.jpeg" alt="lavender 4"></div>
+        <div class="photo" onclick="openModal('flower15.jpg')"><img src="flower15.jpg" alt="lavender 5"></div>
+        <div class="photo" onclick="openModal('flower16.jpg')"><img src="flower16.jpg" alt="lavender 6"></div>
+    </div>
+</div>
+
+<!-- IMAGE MODAL -->
+<div id="imageModal" style="
+    display:none;
+    position:fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;">
+    <span style="position:absolute;top:20px;right:30px;font-size:2em;cursor:pointer;color:white;" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" style="max-width:90%; max-height:90%; border-radius:15px;">
+</div>
+
+<footer>
+    © My Love is always yours ❤️💜| All right reserved.
+</footer>
+
+<script>
+/* TYPEWRITER */
+const text = "Thinking of You! 💖";
+let i = 0;
+const typeEl = document.getElementById("typeText");
+function typeWriter() {
+    if (i < text.length) {
+        typeEl.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+    }
+}
+typeWriter();
+
+/* INTRO SCREEN MULTI-GIF */
+const introGifs = [
+    "crying cat.jpeg",
+    "Melody2.GIF",
+    "Melody3.gif",
+    "Melody4.GIF"
+];
+let noClickCount = 0;
+
+function acceptIntro() {
+    document.getElementById("introScreen").classList.add("hidden");
+    document.getElementById("passwordScreen").classList.remove("hidden");
+}
+
+function declineIntro() {
+    noClickCount++;
+    const card = document.getElementById("introCard");
+    const gif = document.getElementById("introGif");
+
+    // Change GIF
+    const gifIndex = noClickCount % introGifs.length;
+    gif.src = introGifs[gifIndex];
+
+    // Update message
+    let msg = "";
+    if(noClickCount === 1) msg = "Come on, it’s just for you! 😢";
+    else if(noClickCount === 2) msg = "I promise you’ll love it! 💖";
+    else if(noClickCount === 3) msg = "Pretty please? 🙏💓";
+    else {
+        msg = "It makes me so sad if you don’t… 💔";
+        const noBtn = card.querySelectorAll("button")[1];
+        if(noBtn) noBtn.remove();
+    }
+
+    card.querySelector("#introMessage").innerHTML = msg;
+    card.classList.add("shake");
+    setTimeout(()=>card.classList.remove("shake"), 400);
+}
+
+/* PASSWORD */
+const REAL_PASSWORD = "021923";
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const card = document.getElementById("passwordCard");
+    if (input === REAL_PASSWORD) {
+        document.getElementById("passwordScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+        spawnHearts(15);
+        spawnConfetti(100);
+    } else {
+        card.classList.add("shake");
+        spawnHearts(6);
+        setTimeout(() => card.classList.remove("shake"), 400);
+    }
+}
+
+/* NAVIGATION + STOP MUSIC */
+function showSection(id) {
+    stopAllMusic(); // stop any playing song when switching sections
+    document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('visible');
+        s.classList.add('hidden');
+    });
+    const section = document.getElementById(id);
+    section.classList.remove('hidden');
+    setTimeout(() => section.classList.add('visible'), 10);
+}
+
+/* PLAY MUSIC + STOP OTHERS */
+function playMusic(num) {
+    stopAllMusic(); // stop other songs
+    const song = document.getElementById("song" + num);
+    if(song) song.play().catch(()=>{});
+}
+
+/* STOP ALL SONGS FUNCTION */
+function stopAllMusic() {
+    document.querySelectorAll('audio[id^="song"]').forEach(song => {
+        song.pause();
+        song.currentTime = 0;
+    });
+}
+
+/* FLOATING HEARTS */
+function spawnHearts(count) {
+    for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+/* CONTINUOUS FLOATING FLOWERS */
+function createFloatingFlower() {
+    const flowers = ["🌸","💮","❤️","❤️","🌷","🌷","💖","💜","💜"];
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.animationDuration = (Math.random()*4+6)+"s";
+    document.getElementById("flowerContainer").appendChild(flower);
+    setTimeout(()=>{
+        flower.remove();
+        createFloatingFlower();
+    }, (Math.random()*4+6)*1000);
+}
+for(let i=0;i<10;i++){ createFloatingFlower(); }
+
+/* IMAGE MODAL */
+function openModal(src) {
+    const modal = document.getElementById("imageModal");
+    const img = document.getElementById("modalImg");
+    img.src = src;
+    modal.style.display = "flex";
+}
+function closeModal() { document.getElementById("imageModal").style.display = "none"; }
+
+/* CONFETTI */
+function spawnConfetti(count) {
+    for (let i = 0; i < count; i++) {
+        const confetti = document.createElement("div");
+        confetti.style.position = "fixed";
+        confetti.style.width = "8px";
+        confetti.style.height = "8px";
+        confetti.style.backgroundColor = ["#ff5f8a","#ffdd6b","#6bf1ff","#ff85d3"][Math.floor(Math.random()*4)];
+        confetti.style.left = Math.random()*100 + "vw";
+        confetti.style.top = "-10px";
+        confetti.style.borderRadius = "50%";
+        confetti.style.opacity = Math.random();
+        confetti.style.pointerEvents = "none";
+        document.body.appendChild(confetti);
+        const duration = Math.random()*3+2;
+        confetti.animate([{ transform: `translateY(0px) rotate(0deg)` },{ transform: `translateY(120vh) rotate(${Math.random()*720}deg)` }], { duration: duration*1000, easing: 'linear' });
+        setTimeout(()=>confetti.remove(), duration*1000);
+    }
+}
+
+let currentPlayingButton = null;
+
+function playMusic(num) {
+    // Stop all songs
+    document.querySelectorAll('audio[id^="song"]').forEach(song => { 
+        song.pause(); 
+        song.currentTime = 0; 
+    });
+
+    // Remove highlight from previous button
+    if(currentPlayingButton) currentPlayingButton.classList.remove('playing');
+
+    // Play selected song
+    const song = document.getElementById("song" + num);
+    if(song) song.play().catch(()=>{});
+
+    // Highlight the clicked button
+    const buttons = document.querySelectorAll('#music button');
+    currentPlayingButton = Array.from(buttons).find(btn => btn.getAttribute('onclick') === `playMusic(${num})`);
+    if(currentPlayingButton) currentPlayingButton.classList.add('playing');
+}
+
+    // Optional: Stop highlight when switching sections
+function showSection(id) {
+    // Stop all songs
+    document.querySelectorAll('audio[id^="song"]').forEach(song => { 
+        song.pause(); 
+        song.currentTime = 0; 
+    });
+
+    // Remove previous highlight
+    if(currentPlayingButton) currentPlayingButton.classList.remove('playing');
+    currentPlayingButton = null;
+
+    // Show section
+    document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('visible');
+        s.classList.add('hidden');
+    });
+    const section = document.getElementById(id);
+    section.classList.remove('hidden');
+    setTimeout(() => section.classList.add('visible'), 10);
+}
+
+/* VIDEO PLAY BUTTON OVERLAY */
+function playLoveVideo() {
+    const video = document.getElementById("loveVideo");
+    const overlay = document.getElementById("videoOverlay");
+
+    if (!video) return;
+
+    stopAllMusic(); // uses your existing function
+    video.play().catch(()=>{});
+    overlay.classList.add("hidden");
+}
+
+/* Show play button again when video ends */
+const loveVideo = document.getElementById("loveVideo");
+if (loveVideo) {
+    loveVideo.addEventListener("ended", () => {
+        const overlay = document.getElementById("videoOverlay");
+        if (overlay) overlay.classList.remove("hidden");
+    });
+}
+
+</script>
+
+<!-- MUSIC FILES PLACEHOLDER -->
+<audio id="song1" loop><source src="The 1975 About You_1.mp3" type="audio/mpeg"></audio>
+<audio id="song2" loop><source src="Goo Goo Dolls Iris_2.mp3" type="audio/mpeg"></audio>
+<audio id="song3" loop><source src="Nathaniel Constantin A Piece of You_3.mp3" type="audio/mpeg"></audio>
+<audio id="song4" loop><source src="Rico Blanco Balisong_4.mp3" type="audio/mpeg"></audio>
+<audio id="song5" loop><source src="Hindi Ako Mawawala El manu_5.mp3" type="audio/mpeg"></audio>
+
+<audio id="song6" loop><source src="Transform feat Charlotte Day Wilson_6.mp3" type="audio/mpeg"></audio>
+<audio id="song7" loop><source src="Skate Avenue PH Heaven Knows Rock_7.mp3" type="audio/mpeg"></audio>
+<audio id="song8" loop><source src="Happy W U Arthur Nery feat Jason Dhakal_8.mp3" type="audio/mpeg"></audio>
+<audio id="song9" loop><source src="Ed Sheeran Perfect_9.mp3" type="audio/mpeg"></audio>
+<audio id="song10" loop><source src="Ed Sheeran Thinking Out Loud_10.mp3" type="audio/mpeg"></audio>
+
+</body>
+</html>
